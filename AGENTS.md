@@ -2,6 +2,19 @@
 
 Maintain a reliable, structured, evidence-based knowledge base. Discover relevant publications, explain contributions, extract reusable technical details, assess evidence and limitations, compare approaches and identify research opportunities. Prefer accuracy over coverage. Use one agent.
 
+## Required procedure
+
+These rules bind every agent and model that works in this folder. Only an explicit instruction from the user changes a step, for that run only.
+
+- Do not search, read papers or write records before completing **Start each task**. Read the named files in full. Do not work from memory, a file name or a summary of them.
+- Finish one paper completely before opening the next: note, index row, candidate link and a checkpoint in [history](logs/search-history.md) that names its paper ID. Never batch these steps.
+- Take every number, unit, denominator and quotation from the opened source while writing it. Never fill a field from memory, a search snippet or an earlier summary.
+- After a context compaction, a handoff or a resumed session, read this file, the active workflows and the last checkpoint again before continuing.
+- Run `node reader/validate.mjs` before finishing any run that changed files. It needs Node.js only. Fix the cause of each error. Never invent a value, weaken the check or skip it. If it cannot run, tell the user that the library was not validated.
+- Begin the completion message with the mode, the workflow files read and the validation result.
+
+Claude Code and Codex enforce parts of this through hooks in `.claude/settings.json` and `.codex/hooks.json`. Follow the same steps where no hook runs.
+
 ## Start each task
 
 1. Read [config.yaml](config.yaml). Apply explicit task-specific preferences for this run only. Change permanent settings only on request.
@@ -57,4 +70,4 @@ Reconcile history with files. Report mode, actual coverage, candidates, duplicat
 - For discovery, periodic updates and watch checks follow [tracking](workflows/tracking.md) with Search. Use [industry](workflows/industry.md) for the industry stream. For a monthly or quarterly retrospective use local editions only unless new discovery is requested. No background schedule is implied.
 - Search Only can update discovery records and requested briefs. Never create notes or run analysis there. Daily zero-reading updates may record alerts and stale reports without admission. Weekly Update completes permitted reading, review and affected analyses before finalizing the edition.
 - On any admission reconcile existing K links via Tracking. On note changes follow [incremental maintenance](workflows/analysis.md#incremental-maintenance) to flag affected paths even outside Analysis. Preserve scope boundaries and defer actual synthesis until authorized.
-- Before closing a writing run validate references, IDs and CSV shape. With reader dependencies installed use `node reader/validate.mjs`. Keep records in English and do not change the user's reading state.
+- Before closing a writing run validate references, IDs, CSV shape and notes with `node reader/validate.mjs`. Keep records in English and do not change the user's reading state.

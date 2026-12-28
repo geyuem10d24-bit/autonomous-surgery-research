@@ -42,6 +42,7 @@ Read the title, abstract, introduction, main figure captions and conclusion wher
 5. For reading.check_official_resources priorities, reproduction depth or explicit requests, inspect relevant official project pages, repository README, training and inference code availability, weights, dataset access, license, hardware requirements, supplements and demos. Check others as needed. Separate accessible artifacts from promises. Record blocked or skipped checks. Do not install, execute code or download large resources as part of reading.
 
 ### Pass 4 — Write for rapid reading
+- Keep the source open. Copy each value, unit, denominator and condition from its table, figure or passage, never from the abstract alone, memory or a summary.
 - Select the result that answers the main research question. Include its condition and decisive limitation. If only a secondary result is accessible, label it and flag the missing primary outcome.
 - Follow the 12 [template](../templates/paper.md) headings in order. Keep the source line and four bold overview labels with line breaks, around 50 words total. Show concrete input → change → output. No reading recommendation. Priority stays in metadata.
 - Use one compact fenced Mermaid graph with intermediate labels, distinguishing reused and proposed components. Cite the source. Separate training and inference only when needed. Draw documented feedback only. For reviews show screening or classification. If evidence cannot support a graph, state why.
@@ -51,7 +52,7 @@ Read the title, abstract, introduction, main figure captions and conclusion wher
 Brief retains only essential facts. Concise uses default_summary_length in length_unit as a soft narrative target. Detailed adds technical specifics. Comprehensive adds reproducibility evidence and exceptions. Preserve important units, context, uncertainty and anchors at all lengths. Never pad a note.
 
 ## Outputs
-For each admitted work update one note, its exact NotePath and one 37-column index row. Set new or materially changed extractions to Unverified and unassessed reproducibility to Unknown. Keep prior dated findings, personal text and annotations. Hand off version, primary claims, evidence locations, unresolved discrepancies and remaining checks in history.
+For each admitted work update one note, its exact NotePath and one 37-column index row, then name its paper ID in a history checkpoint. Do this before opening the next work. Set new or materially changed extractions to Unverified and unassessed reproducibility to Unknown. Keep prior dated findings, personal text and annotations. Hand off version, primary claims, evidence locations, unresolved discrepancies and remaining checks in history.
 
 ## Completion criteria
 Check identity, paths, template and index agreement, protected text and actual coverage. Full Text requires reading the complete work. Partial Text covers selected or inaccessible portions. Abstract Only permits only abstract-supported claims. Log missing separate supplements or visual checks independently. Record the achieved passes and whether the requested depth was met.

@@ -1,5 +1,6 @@
 import { catalog } from './catalog.mjs'
 import http from 'node:http'
+import { createHash } from 'node:crypto'
 import { personal } from './personal.mjs'
 import { readFile, realpath } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
@@ -8,9 +9,18 @@ import { spawn } from 'node:child_process'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = await realpath(resolve(here, '..'))
-const port = Number(process.env.READER_PORT || 4173)
-const address = '127.0.0.1:'+port
-const home = 'http://' + address
+// Lets a second launch tell this library from another one without exposing its path.
+const library = createHash('sha256').update(root).digest('hex')
+const first = Number(process.env.READER_PORT || 4173)
+// An explicit READER_PORT is never changed. Browsers block 4190, so stop well before it.
+const last = process.env.READER_PORT ? first : first+9
+let port, address, home
+function listen(n) {
+  port = n
+  address = '127.0.0.1:'+port
+  home = 'http://'+address
+  server.listen(port,'127.0.0.1')
+}
 const assets = new Map(Object.entries({
   '/docs/images/home.png':'../docs/images/home.png','/docs/images/reader.png':'../docs/images/reader.png',
   '/guide.html':'guide.html', '/': 'index.html', '/index.html':'index.html', '/reader.js':'reader.js',
@@ -30,6 +40,10 @@ const server = http.createServer(async (req,res) => {
   if (!['GET','HEAD'].includes(req.method)) return send(403,'Read only')
   try {
     const path = new URL(req.url,home).pathname
+    if(path==='/library'){
+      res.setHeader('Cache-Control','no-store')
+      return send(200,library)
+    }
     if(path==='/catalog'){
       res.setHeader('Cache-Control','no-store')
       res.setHeader('Content-Type','application/json')
@@ -46,6 +60,8 @@ const server = http.createServer(async (req,res) => {
     res.setHeader('X-Content-Type-Options','nosniff')
     res.setHeader('Cache-Control','no-store')
     res.setHeader('Content-Type',(types[extname(file)] || 'text/plain')+'; charset=utf-8')
+    // Guide links name the default port. Point them at the port in use.
+    if(path==='/guide.html') return send(200,(await readFile(target,'utf8')).replaceAll('http://127.0.0.1:4173',home))
     send(200,await readFile(target))
   } catch { send(404,'File unavailable') }
 })
@@ -53,13 +69,17 @@ function show() {
   console.log('Paper reader: '+home)
   if(process.argv.includes('--open')) spawn('explorer.exe',[home],{windowsHide:true,stdio:'ignore'}).unref()
 }
+server.on('listening',show)
 server.on('error',async err=>{
-  if(err.code==='EADDRINUSE' && process.argv.includes('--open')){
-    const existing = await fetch(home+'/catalog').then(r=>r.text()).catch(()=>null)
-    if(existing?.startsWith('[') && existing.includes('reports/overview.md')) return show()
+  if(['EADDRINUSE','EACCES'].includes(err.code)){
+    const existing = await fetch(home+'/library',{signal:AbortSignal.timeout(2000)}).then(r=>r.ok?r.text():null).catch(()=>null)
+    if(existing===library) return show()
+    if(port<last){
+      console.log('Port '+port+' is used by another library or program. Trying '+(port+1)+'.')
+      return listen(port+1)
+    }
   }
   console.error(err.message)
   process.exitCode=1
 })
-server.listen(port,'127.0.0.1',show)
-
+listen(first)

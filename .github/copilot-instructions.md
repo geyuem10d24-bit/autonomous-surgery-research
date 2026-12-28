@@ -1,0 +1,1 @@
+This repository is a research library with a mandatory workflow. Before doing anything else, read [AGENTS.md](../AGENTS.md) and [config.yaml](../config.yaml) in full, then every file in `workflows/` that the AGENTS.md routing table names for the request. Follow them exactly. Before finishing, run `node reader/validate.mjs` and fix what it reports.

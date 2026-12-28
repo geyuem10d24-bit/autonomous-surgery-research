@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "deny": ["Edit(/personal-reading.csv)"]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/reader/agent-hook.mjs", "start"], "timeout": 30 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/reader/agent-hook.mjs", "step"], "timeout": 30 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/reader/agent-hook.mjs", "stop"], "timeout": 60 }
+        ]
+      }
+    ]
+  }
+}

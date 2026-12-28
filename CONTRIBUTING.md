@@ -12,6 +12,7 @@ Start with the [README](README.md) and [agent rules](AGENTS.md). Use a disposabl
 ## Pull requests
 
 - Describe the problem, implementation, tests and limitations. Include a migration plan for changes to stable IDs, CSV columns or paths.
+- Keep agent rules in AGENTS.md only. After changing hooks or validation, test a passing library and a deliberately broken copy.
 - Keep configuration, templates, portal field mappings and validation rules consistent. Use English for the research workflow.
 - Use fictional fixtures in memory. Never submit real notes, search sessions, clinical records, personal paths, credentials, local PDFs, downloaded artifacts or private screenshots.
 - Inspect the full diff and staged file list. Keep CSV headers and BOM intact. Empty report outlines and directory placeholders belong in the distribution.

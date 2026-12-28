@@ -4,13 +4,13 @@
 </style>
 <main><nav><b>SURGICAL INTELLIGENCE</b><a href="#start">01　第一次使用</a><a href="#try">02　跟着做一遍</a><a href="#map">03　菜单与按钮</a><a href="#find">04　找论文与筛选</a><a href="#read">05　阅读与收藏</a><a href="#report">06　读报告与查证据</a><a href="#track">07　简报与产业追踪</a><a href="#ask">08　给 Codex 的指令</a><a href="#fix">09　排错与备份</a></nav><div>
 <section id="start"><small>01　中文使用指南　/　从这里开始</small><h1>我的科研门户怎么用？</h1>
-<p><b>在网站看资料、做标记。在 Codex 发任务、更新资料。</b>你可以用中文下指令，生成的研究笔记和简报默认用英文。</p>
+<p><b>在网站看资料、做标记。在 Claude Code 或 Codex 发任务、更新资料。</b>你可以用中文下指令，生成的研究笔记和简报默认用英文。</p>
 <p>网站已经打开就直接看下一节。以后重启电脑，打开 包含 AGENTS.md 的项目根目录，双击 <b>Open Reader.cmd</b>。等浏览器打开，启动窗口可以最小化。首次启动需 Node.js、npm 和网络安装依赖。</p>
 <a class="go" target="_blank" rel="noopener" href="http://127.0.0.1:4173/#home">打开门户首页</a> <a class="go" target="_blank" rel="noopener" href="http://127.0.0.1:4173/#reports/research-gaps.md">从科研问题开始</a>
 <aside>这份指南可以单独打开。蓝色网站按钮指向本机服务，需在运行门户的电脑上使用。示例截图来自空库与虚构的临时测试数据，记录数量会随你的更新变化。</aside>
 </section>
 <section id="try"><small>02　两分钟跟练</small><h2>从空库开始</h2>
-<ol><li>用 Codex 打开项目根目录。新安装时论文、简报和个人记录均为空。</li><li>向 Codex 发送「只检索自动手术领域的新论文，列出最多三篇候选和来源，暂不入库」。</li><li>完成后点 ↻，在 Discovery queue → Candidates 选择一条 K 编号。</li><li>回到 Codex 输入「精读并复核【替换为 K 编号】，生成英文笔记并更新索引」。有足够原始证据后才会生成 P 编号。</li><li>点 ↻，从 Paper library 打开新笔记。点 To read，等 Saved locally 出现，在 Personal reading 里查看。</li></ol></section>
+<ol><li>用 Claude Code 或 Codex 打开项目根目录，并在提示时选择信任这个文件夹。使用 Codex 时再输入 /hooks，信任列出的检查。新安装时论文、简报和个人记录均为空。</li><li>向 AI 发送「只检索自动手术领域的新论文，列出最多三篇候选和来源，暂不入库」。</li><li>完成后点 ↻，在 Discovery queue → Candidates 选择一条 K 编号。</li><li>回到 Codex 输入「精读并复核【替换为 K 编号】，生成英文笔记并更新索引」。有足够原始证据后才会生成 P 编号。</li><li>点 ↻，从 Paper library 打开新笔记。点 To read，等 Saved locally 出现，在 Personal reading 里查看。</li></ol></section>
 <section id="map"><small>03　页面地图</small><h2>切换栏目，用左上方的下拉框</h2>
 <p>它紧挨着 Surgical Intelligence，文字会随当前页面变成 <b>Research gaps</b>、<b>Paper · Pxxxx</b> 等。点小箭头就能回首页。浏览器的后退键可返回上一页。</p>
 <figure id="zoom-home"><a href="#zoom-home"><img alt="图 1　上方切换栏目，左侧找论文，中间看内容，右侧 On this page 跳转章节。点击截图放大。" src="../docs/images/home.png"></a><a href="#map"><img alt="退出放大" src="../docs/images/home.png"></a><figcaption>图 1　上方切换栏目，左侧找论文，中间看内容，右侧 On this page 跳转章节。点击截图放大。</figcaption></figure>
@@ -52,7 +52,7 @@
 <p>报告引用的字母对应论文笔记第 10 节 Evidence。先查表格或章节编号，再点 Source 核对原文。</p>
 <p>Full Text 和 Partial Text 表示智能体实际读到的范围。Verified、Partially Verified、Unverified 表示笔记核查程度。独立复现和临床验证需要另外的证据。</p></section>
 <section id="track"><small>07　长期跟踪</small><h2>每天和每周去哪里看？</h2>
-<p><b>建议先从每周一次开始。</b> 向 Codex 发周报指令，等执行完成后回网站点 ↻，进入 <a target="_blank" rel="noopener" href="http://127.0.0.1:4173/#briefs">Brief archive</a> → Weekly。先看 Executive Summary，再看 Top Innovations。点关联论文，感兴趣就加入 To read。</p>
+<p><b>建议先从每周一次开始。</b> 向 AI 发周报指令，等执行完成后回网站点 ↻，进入 <a target="_blank" rel="noopener" href="http://127.0.0.1:4173/#briefs">Brief archive</a> → Weekly。先看 Executive Summary，再看 Top Innovations。点关联论文，感兴趣就加入 To read。</p>
 <table><tr><th>栏目</th><th>记录内容</th></tr>
 <tr><td>Daily</td><td>当地日历当天，最多 5 项，默认筛选和归档，正式精读 0 篇。</td></tr>
 <tr><td>Weekly</td><td>含今天在内的 7 天，学术和产业合计最多 10 项，最多精读复核 3 篇。不要求先执行日报。</td></tr>
@@ -62,8 +62,8 @@
 <h3>查看哪家公司发布了什么</h3>
 <p>在 <a target="_blank" rel="noopener" href="http://127.0.0.1:4173/#industry">Industry intelligence</a> 中打开 <a target="_blank" rel="noopener" href="http://127.0.0.1:4173/#industry/companies.csv">Companies</a> 找到 C 编号，在 <a target="_blank" rel="noopener" href="http://127.0.0.1:4173/#industry/products.csv">Products</a> 或 <a target="_blank" rel="noopener" href="http://127.0.0.1:4173/#industry/events.csv">Events</a> 的页面内搜索框输入该编号。R 代表产品，E 代表事件。查看事件的 SourceURL、EvidenceType 和 Corroboration，分清企业声明和独立验证。公司论文仍使用 P 编号。</p>
 <aside>这些表格的过滤框位于中间正文。左栏一直只查论文。空清单通常意味着还没生成相应记录。网站不会自行联网检索，也没有启用定时任务。</aside></section>
-<section id="ask"><small>08　可直接复制</small><h2>哪些事需要回 Codex 做？</h2>
-<p>打开这个项目对应的 Codex 对话，复制下面任一段并发送。按需要替换论文编号、网址或时间范围。等待任务完成，回门户点 ↻。在网页搜索框里输入这些句子不会执行任务。</p>
+<section id="ask"><small>08　可直接复制</small><h2>哪些事需要回 AI 对话做？</h2>
+<p>打开这个项目对应的 AI 对话，复制下面任一段并发送。按需要替换论文编号、网址或时间范围。等待任务完成，回门户点 ↻。在网页搜索框里输入这些句子不会执行任务。</p>
 <h3>每周更新一次 → Brief archive</h3><blockquote>执行本周创新周报，覆盖学术论文和产业动态。按配置去重、精读、复核并更新受影响的报告，归档英文周报，最后给我本地阅读链接。</blockquote>
 <h3>当天只看新动向 → Brief archive</h3><blockquote>执行今日创新日报，重点关注自动手术、VLA 和医疗视觉。只筛选和归档，不精读，不修改个人阅读状态。</blockquote>
 <h3>只找候选 → Discovery queue</h3><blockquote>只检索最近一个月手术机器人的视觉时序建模工作，最多筛选 10 篇，记录候选编号和创新点，暂时不入库。</blockquote>
@@ -72,8 +72,10 @@
 <h3>验证创新性 → Research gaps</h3><blockquote>针对 【替换成科研问题编号】 做前人工作检索，找最接近的论文和相反证据，更新该问题的查新状态与剩余差异。无需运行实验。</blockquote>
 <h3>查产业进展 → Industry intelligence</h3><blockquote>只追踪最近 7 天手术机器人公司发布的产品与技术进展，核对原始来源，区分演示、验证和实际部署，更新公司、产品、事件和追踪清单。</blockquote></section>
 <section id="fix"><small>09　常见问题</small><h2>遇到这些情况怎么办？</h2>
-<details open><summary>打不开页面或提示拒绝连接</summary><p>在本机双击项目根目录的 Open Reader.cmd。不要直接打开 reader/index.html。若仍有报错，把启动窗口中的错误信息发给 Codex。网页地址是 <code>http://127.0.0.1:4173/</code>，在另一台设备上输入它会指向那台设备自身。</p></details>
-<details open><summary>打不开刚刚生成的报告，或看不到新数据</summary><p>先确认 Codex 已完成写入。点右上角 ↻，再从顶部菜单重新进入栏目。若网页仍是旧布局，按 Ctrl+F5。若旧服务尚在运行，在原启动窗口按 Ctrl+C 后重新双击启动脚本。</p></details>
+<details open><summary>打不开页面或提示拒绝连接</summary><p>在本机双击项目根目录的 Open Reader.cmd。不要直接打开 reader/index.html。若仍有报错，把启动窗口中的错误信息发给 AI。网页地址以启动窗口显示的为准，通常是 <code>http://127.0.0.1:4173/</code>，在另一台设备上输入它会指向那台设备自身。</p></details>
+<details open><summary>网页打开了，但里面是空的，或者是另一个库</summary><p>电脑上可能同时开着两个库。端口被占用时，门户会自动换到下一个端口，每个库的地址不同。请使用这个库自己的启动窗口里显示的地址。</p></details>
+<details open><summary>AI 没有按流程做</summary><p>先确认打开的是项目根目录并已信任，Codex 还要在 /hooks 里信任检查。然后发送「请完整阅读 AGENTS.md 和对应的 workflow，对照检查你刚才的工作，补上所有跳过的步骤」。</p></details>
+<details open><summary>打不开刚刚生成的报告，或看不到新数据</summary><p>先确认 AI 已完成写入。点右上角 ↻，再从顶部菜单重新进入栏目。若网页仍是旧布局，按 Ctrl+F5。若旧服务尚在运行，在原启动窗口按 Ctrl+C 后重新双击启动脚本。</p></details>
 <details open><summary>结果为零，或者搜索后中间没变化</summary><p>清除左栏筛选，试用 P 编号；若只有 K 编号，去 Candidates。搜索后点左侧结果打开笔记。检索整篇已打开的文章，用 Ctrl+F。</p></details>
 <details open><summary>收藏失败或看不到个人按钮</summary><p>先确认正在打开具体论文，而非报告。在 Excel 等软件中关闭 personal-reading.csv，检查目录可写，刷新后重试。出现 Could not save 时不要假定修改已保存。保留原文件以便排查。</p></details>
 <details open><summary>如何关闭和备份？</summary><p>关闭浏览器标签页不会停止服务。需要停止时，在启动窗口按 Ctrl+C。迁移电脑时备份项目目录，特别是 personal-reading.csv、papers、index.csv、reports、logs、industry、digests 和需要的 local-pdfs。个人记录与本地 PDF 默认不随 Git 同步。</p></details>

@@ -1,0 +1,42 @@
+{
+  "description": "Enforces the research workflow in AGENTS.md.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)/reader/agent-hook.mjs\" start",
+            "commandWindows": "node reader/agent-hook.mjs start",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|apply_patch|Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)/reader/agent-hook.mjs\" step",
+            "commandWindows": "node reader/agent-hook.mjs step",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)/reader/agent-hook.mjs\" stop",
+            "commandWindows": "node reader/agent-hook.mjs stop",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

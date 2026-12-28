@@ -33,6 +33,8 @@ desktop.ini
 !.vscode/settings.json
 reader/node_modules/
 /personal-reading.csv
+.claude/settings.local.json
+CLAUDE.local.md
 .vs/
 .venv/
 venv/

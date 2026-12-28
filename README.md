@@ -2,7 +2,7 @@
 
 A research agent and local reading portal for autonomous surgery, medical robotics, computer vision, large language models (LLMs), and vision-language-action (VLA) models. Follow new work, read papers against the original evidence, compare methods, and track product developments alongside academic research.
 
-**Give tasks to Codex. Read the results in the portal.** The repository stores instructions and research records. Searches and updates run on request. There is no background scheduler.
+**Give tasks to Claude Code, Codex or another coding agent. Read the results in the portal.** The repository stores instructions and research records. Searches and updates run on request. There is no background scheduler.
 
 [Daily use and prompts](#1-daily-use-and-prompts) · [Open results](#open-and-use-the-results) · [Prompt catalog](#prompt-catalog) · [Workflow](#2-how-the-agent-works) · [File reference](#3-file-reference-and-customization) · [Maintenance](#4-maintenance-and-troubleshooting)
 
@@ -34,9 +34,9 @@ git clone https://github.com/geyuem10d24-bit/autonomous-surgery-research.git
 cd autonomous-surgery-research
 ```
 
-1. Open the repository folder containing [AGENTS.md](AGENTS.md) in Codex. Use a session with workspace write access for saved results and web access for discovery. You can work with existing notes offline.
-2. Paste a request into **Codex chat**. English and Chinese prompts both work. Research outputs default to English and preserve original titles and names.
-3. Read the completion message for links, coverage and unfinished checks. Open the files directly or use the [local portal](http://127.0.0.1:4173/#home). If it is already open, click **↻** to reload the files.
+1. Open the repository folder itself, the one containing [AGENTS.md](AGENTS.md), in Claude Code, Codex or [another agent](#agent-setup). Accept the prompt to trust the folder so the workflow checks can run. In Codex also open `/hooks` and trust the listed hooks. Use a session with workspace write access for saved results and web access for discovery. You can work with existing notes offline.
+2. Paste a request into the **agent chat**. English and Chinese prompts both work. Research outputs default to English and preserve original titles and names.
+3. Read the completion message for links, coverage and unfinished checks. Open the files directly or use the [local portal](#open-and-use-the-results). If it is already open, click **↻** to reload the files.
 
 **First run** · The distributed library starts empty. Run a discovery task, select a candidate and request Read and Review. After the first successful admission, refresh the portal and open the new P ID.
 
@@ -60,9 +60,30 @@ Open **Brief archive → Daily**. Pick a candidate from **Discovery queue → Ca
 
 These are ceilings. A quiet day can produce zero highlights. If coverage was interrupted, check [session history](logs/search-history.md) before interpreting an empty result.
 
+### Agent setup
+
+[AGENTS.md](AGENTS.md) holds the rules for every agent. Install Node.js so the checks can run. They need no other packages.
+
+| Agent | How it receives the rules | What is checked automatically |
+|---|---|---|
+| Claude Code | [CLAUDE.md](CLAUDE.md) imports AGENTS.md | [Hooks](.claude/settings.json) at the start, after each change and at the end |
+| Codex | Reads AGENTS.md directly | [Hooks](.codex/hooks.json) at the start, after each change and at the end, once trusted in `/hooks` |
+| Gemini CLI | [GEMINI.md](GEMINI.md) imports AGENTS.md | Nothing locally. The agent is told to run the validator |
+| Cursor | Reads AGENTS.md directly | Nothing locally. The agent is told to run the validator |
+| GitHub Copilot | [Copilot instructions](.github/copilot-instructions.md) and AGENTS.md | Nothing locally. The agent is told to run the validator |
+
+- **Start.** The agent is told to read the rules, the configuration and the matching workflows. The reminder repeats after a context compaction.
+- **After each change.** Two unfinished papers at once trigger a correction. Each paper needs its note, index row and checkpoint before the next one.
+- **End.** A failed [validation](reader/validate.mjs) sends the agent back to work once. If the problem remains, you see a warning.
+- **On GitHub.** The [library check](.github/workflows/library-check.yml) validates every push and pull request, whichever agent or person made the change. Forks may need Actions enabled first.
+
+These checks cover structure, identity and record keeping. They cannot prove that an agent read a paper or copied a number correctly. A completion message should start with the mode, the workflow files read and the validation result. If it does not, send this request.
+
+> Read AGENTS.md and the matching workflows in full, compare your last run with them and correct every step you skipped.
+
 ### Open and use the results
 
-**Windows.** Install Node.js with npm for the portal. Double-click [Open Reader.cmd](Open%20Reader.cmd) in the project root. The first launch needs network access to install missing runtime dependencies. Keep the terminal open and visit [Research home](http://127.0.0.1:4173/#home) if the browser does not open. Stop the service with Ctrl+C in its terminal.
+**Windows.** Install Node.js with npm for the portal. Double-click [Open Reader.cmd](Open%20Reader.cmd) in the project root. The first launch needs network access to install missing runtime dependencies. Keep the terminal open. If the browser does not open, visit the address printed there. Stop the service with Ctrl+C in its terminal.
 
 **Terminal.** Run these commands from the repository root. After installation, only the second command is needed to start the server.
 
@@ -71,20 +92,22 @@ npm --prefix reader ci --omit=dev --ignore-scripts
 npm --prefix reader start
 ```
 
+**Address.** The portal uses `http://127.0.0.1:4173/`. If another library or program already uses that port, it tries the next ones up to 4182 and prints the address it chose. Each library copy gets its own address, so use the one from its own terminal. Launching the same copy twice opens the running portal. To fix the port, set `READER_PORT` before starting. A fixed port is never changed.
+
 **Without the portal.** Open Markdown files directly. In VS Code, open the repository folder and run `Markdown: Open Preview` from the Command Palette. The portal renders diagrams and math. The [illustrated Chinese guide](reader/guide.html) also opens directly from disk. The portal itself needs the local server.
 
-Use the menu beside **Surgical Intelligence** to switch views. The menu label changes to the current page title. All links to `127.0.0.1` below require the service on your own computer.
+Use the menu beside **Surgical Intelligence** to switch views. The menu label changes to the current page title.
 
 | Portal view | What to do there | Files behind it |
 |---|---|---|
-| [Research home](http://127.0.0.1:4173/#home) | Open the latest brief or a recently added paper. | [Digests](digests/) and [index](index.csv) |
-| [Paper library](http://127.0.0.1:4173/#library) | Search the left sidebar by ID, title, author or organization. Click a match to open the note. | `papers/YYYY/Pxxxx.md` |
-| [Verified notes](http://127.0.0.1:4173/#verified) | Limit the list to notes checked against primary evidence. | [Index](index.csv), Verification field |
-| [Brief archive](http://127.0.0.1:4173/#briefs) | Choose Daily, Weekly or Monthly and open a dated edition. | [Digests](digests/) |
-| [Research domains](http://127.0.0.1:4173/#domains) | Start with Synthesis, then follow a topic, comparison or G ID. | [Reports](reports/) |
-| [Industry intelligence](http://127.0.0.1:4173/#industry) | Find a company ID, then filter products and events by that ID. Expand rows for sources. | [Industry registers](industry/) |
-| [Discovery queue](http://127.0.0.1:4173/#tracking) | Inspect candidates, watch dates and report changes. Use the filter above each register. | [Logs](logs/) |
-| [Personal reading](http://127.0.0.1:4173/#mine) | Revisit favorites, reading history and items marked for reading or reproduction. | Local `personal-reading.csv` |
+| Research home | Open the latest brief or a recently added paper. | [Digests](digests/) and [index](index.csv) |
+| Paper library | Search the left sidebar by ID, title, author or organization. Click a match to open the note. | `papers/YYYY/Pxxxx.md` |
+| Verified notes | Limit the list to notes checked against primary evidence. | [Index](index.csv), Verification field |
+| Brief archive | Choose Daily, Weekly or Monthly and open a dated edition. | [Digests](digests/) |
+| Research domains | Start with Synthesis, then follow a topic, comparison or G ID. | [Reports](reports/) |
+| Industry intelligence | Find a company ID, then filter products and events by that ID. Expand rows for sources. | [Industry registers](industry/) |
+| Discovery queue | Inspect candidates, watch dates and report changes. Use the filter above each register. | [Logs](logs/) |
+| Personal reading | Revisit favorites, reading history and items marked for reading or reproduction. | Local `personal-reading.csv` |
 
 **Try a complete reading path.** Open Paper library, select a paper, use the outline to jump to Evidence and match its anchor to the primary source. Click **To read**, wait for **Saved locally** and open Personal reading. Click the highlighted button again to remove it.
 
@@ -98,7 +121,7 @@ Use natural language. Mode names make the stopping point explicit. Replace brack
 
 #### Discover papers and track developments
 
-| Task | Copy into Codex | Result |
+| Task | Copy into the agent chat | Result |
 |---|---|---|
 | Topic Search | Search Only. Find up to ten papers on tissue tracking under occlusion. Include negative results and rank by relevance. | [Candidates](logs/candidates.csv) and a shortlist |
 | Foundational Search | Trace the foundational work behind motion-aware surgical planning. Include influential papers before 2022 and explain each exception. Stop at a shortlist. | Candidates and lineage evidence in [history](logs/search-history.md) |
@@ -114,7 +137,7 @@ Use natural language. Mode names make the stopping point explicit. Replace brack
 
 #### Read, verify and maintain the library
 
-| Task | Copy into Codex | Result |
+| Task | Copy into the agent chat | Result |
 |---|---|---|
 | Full Research | Investigate deformation compensation in autonomous suturing. Screen up to eight candidates, read and review up to two, then compare their methods and limitations. | Search records, [notes](papers/), [index](index.csv) and [reports](reports/) |
 | Reading Only | Read [DOI, URL, candidate ID or local PDF path] at standard depth. Write a concise note and stop before review. | Note and index. New claims remain unverified |
@@ -127,7 +150,7 @@ Use natural language. Mode names make the stopping point explicit. Replace brack
 
 #### Analyze the collection and develop research questions
 
-| Task | Copy into Codex | Result |
+| Task | Copy into the agent chat | Result |
 |---|---|---|
 | Analysis Only | Use [selected paper IDs] to explain who plans, executes and corrects actions. Use local evidence only. | [Overview](reports/overview.md) |
 | Technical evolution | Using local VLA notes, map technical lineage by first disclosure. Cite each relationship and flag gaps in coverage. | [Domain reports](reports/domains/) |
@@ -203,6 +226,8 @@ Start with [config.yaml](config.yaml) for lasting preferences. Use a prompt for 
 |---|---|
 | [README.md](README.md) | User instructions. Update examples and links when behavior or paths change. |
 | [AGENTS.md](AGENTS.md) | Mode routing, evidence rules, record identity, protected notes and completion reporting. Edit when changing behavior across workflows. |
+| [CLAUDE.md](CLAUDE.md), [GEMINI.md](GEMINI.md) and [Copilot instructions](.github/copilot-instructions.md) | Entry points that lead other agents to AGENTS.md. Change rules in AGENTS.md only. |
+| [.claude/settings.json](.claude/settings.json) and [.codex/hooks.json](.codex/hooks.json) | Hooks that run [reader/agent-hook.mjs](reader/agent-hook.mjs). Codex asks for trust again after an edit. |
 | [config.yaml](config.yaml) → `research`, `time` | Change the domain, objectives, boundaries, keywords, exclusions, taxonomy and evaluation dimensions. Historical searches default to 2022 through the current year. Disable foundational exceptions for a strict window. |
 | `search` | Adjust sources, preferred venues, topic weights, overlap and workload. Defaults allow 50 raw candidates, 10 selections and 5 deep reads per run, subject to lower digest limits. |
 | `digest` | Set daily or weekly defaults, windows, highlight limits, formal reading caps, innovation signals and brief fields. Frequency selects a profile when you ask for an update. |
@@ -221,7 +246,7 @@ Start with [config.yaml](config.yaml) for lasting preferences. Use a prompt for 
 | [workflows/analysis.md](workflows/analysis.md) | Comparison rules, technical lineage, transfer analysis, gap assessment and report refreshes. |
 | [workflows/industry.md](workflows/industry.md) | Company identity, event classification, product lineage and corroboration. |
 | [workflows/tracking.md](workflows/tracking.md) | Record lifecycles, innovation labels, watch checks, archive names and reruns. |
-| [templates/paper.md](templates/paper.md) | The 12-section paper note. Preserve personal note markers. Changing headings or overview labels may require reader and test changes. |
+| [templates/paper.md](templates/paper.md) | The 12-section paper note. Preserve personal note markers. The validator compares every note with these headings, so changing them requires migrating existing notes. Changing headings or overview labels may also require reader and test changes. |
 | [templates/domain-overview.md](templates/domain-overview.md) | Domain taxonomy, progression, teams and contrary evidence. |
 | [templates/comparison.md](templates/comparison.md) | Dimensions used to compare technical approaches and benchmarks. |
 | [templates/research-gap.md](templates/research-gap.md) | Question-level evidence, feasibility, falsification criteria and status history. |
@@ -259,7 +284,7 @@ The agent normally maintains these files. Ask for corrections by ID so the note,
 | File | Purpose and safe changes |
 |---|---|
 | [Open Reader.cmd](Open%20Reader.cmd) | Windows dependency check and startup. Keep the working directory aligned with the reader. |
-| [reader/server.mjs](reader/server.mjs) | Local HTTP server, allowed resources and port. Preserve loopback binding. Coordinate URL changes with tests, documentation and guide links. |
+| [reader/server.mjs](reader/server.mjs) | Local HTTP server, allowed resources and automatic port choice. Preserve loopback binding. Coordinate URL changes with tests, documentation and guide links. |
 | [reader/catalog.mjs](reader/catalog.mjs) | Lists allowed report, digest, profile and register paths. Add new collections here before exposing them in the portal. |
 | [reader/index.html](reader/index.html) | Page structure, controls and script loading. Preserve IDs used by the scripts. |
 | [reader/reader.js](reader/reader.js) | Note rendering, navigation, filters, diagrams, equations and personal controls. |
@@ -269,7 +294,8 @@ The agent normally maintains these files. Ask for corrections by ID so the note,
 | [reader/reader.css](reader/reader.css) | Portal layout, navigation, responsive behavior and reading controls. |
 | [reader/guide.html](reader/guide.html) | Illustrated Chinese guide. Update screenshots and navigation examples when the interface changes. |
 | [reader/package.json](reader/package.json) and [lockfile](reader/package-lock.json) | Node dependencies and start command. Use npm to regenerate the lockfile after dependency changes. |
-| [reader/validate.mjs](reader/validate.mjs) | CSV headers, IDs, references and local link checks. Update checks alongside any new schema. |
+| [reader/validate.mjs](reader/validate.mjs) | Checks CSV headers, IDs, references, links, note structure, note and index agreement and checkpoints. Update checks alongside any new schema. |
+| [reader/agent-hook.mjs](reader/agent-hook.mjs) and [library check](.github/workflows/library-check.yml) | Workflow checks for coding agents and for GitHub. |
 | [reader/smoke.mjs](reader/smoke.mjs) and [reader/portal-test.mjs](reader/portal-test.mjs) | Browser tests for paper reading, personal controls, navigation, registers and archives. Keep fixtures independent of real records. |
 | [.gitignore](.gitignore), [.gitattributes](.gitattributes) and `.gitkeep` files | Local exclusions, text normalization and empty directory placeholders. Keep credentials, local PDFs, `tmp/` and `reader/node_modules/` out of version control. |
 | [reader/check-release.mjs](reader/check-release.mjs) | Checks an empty distribution for records. Run only on a release copy. |
@@ -289,7 +315,7 @@ Before sharing a Git revision, check `git status --short` and `git ls-files`. Fi
 
 ### Check an installation
 
-With runtime dependencies installed, run the following from the project root. The validator reads local files without starting the server.
+Run the following from the project root. The validator needs Node.js only and reads local files without starting the server.
 
 ```sh
 node reader/validate.mjs
@@ -305,15 +331,18 @@ node portal-test.mjs
 node smoke.mjs
 ```
 
-The tests use synthetic examples in browser routes and temporary personal data. The smoke test deliberately simulates a failed save. Check the final test outcome. Screenshots go to `tmp/`.
+The tests use port 4173. If the portal chose another port, set `READER_PORT` to it in the test terminal. The tests use synthetic examples in browser routes and temporary personal data. The smoke test deliberately simulates a failed save. Check the final test outcome. Screenshots go to `tmp/`.
 
 ### Common problems
 
 | Symptom | What to check |
 |---|---|
 | The portal will not open | Start the server from the project root and check the terminal for errors. Opening `reader/index.html` directly bypasses the server. |
+| The portal is empty or shows another library | Another copy may be open at that address. Use the address printed in the terminal of the library you want. |
+| The agent skipped steps | Check that you opened the repository folder itself, trusted it and, in Codex, trusted the hooks. Then use the request in [Agent setup](#agent-setup). |
+| The library check fails | Run `node reader/validate.mjs`, give the output to the agent and ask it to correct the cause against the original source. |
 | A new note is missing | Click **↻**, clear the sidebar filters and check the ID. A K ID lives in Candidates until admitted. For a P ID, check NotePath and run the validator. |
-| An archive or company list is empty | Run the corresponding discovery task in Codex. The refresh button only reloads saved records. |
+| An archive or company list is empty | Run the corresponding discovery task in the agent chat. The refresh button only reloads saved records. |
 | Changes to the interface are missing | Hard-refresh the browser after frontend edits. Restart the local server after changing server code or the catalog. |
 | Personal changes do not save | Close the CSV in Excel, check write access and retry. Keep the original file if validation fails. Wait for **Saved locally**. |
 | A source was inaccessible or a run stopped | Check the last session in [history](logs/search-history.md). Provide an authorized local copy if available and request Resume with the session ID. |
