@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Surgical Intelligence · Paper Reader</title>
+<link rel="stylesheet" href="math.css">
+<link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="reader.css">
+<script defer src="markdown.js"></script>
+<script defer src="csv.js"></script>
+<script defer src="math.js"></script>
+<script defer src="formula.js"></script>
+<script defer src="diagram.js"></script>
+<script defer src="portal.js"></script>
+<script defer src="reader.js"></script>
+</head>
+<body>
+<header>
+  <button id="menu" aria-label="Toggle library">☰</button>
+  <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#2059bd"/><path d="M8 10q6-1 10 2q4-3 10-2v16q-6-1-10 2q-4-3-10-2z M18 12v16 M11 16h4m-4 4h4m6-4h4m-4 4h4" stroke="white" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  <b>Surgical Intelligence</b><select id="workspace" aria-label="Research navigation"></select>
+  <div class="tools">
+    <a class="guide-link" href="/guide.html" target="_blank" rel="noopener" lang="zh-CN" title="中文使用指南">指南</a>
+    <button id="size" title="Toggle larger text" aria-label="Toggle larger text">Aa</button>
+    <button id="theme" title="Change theme" aria-label="Change theme">☾</button>
+    <button id="refresh" title="Reload library" aria-label="Reload library">↻</button>
+  </div>
+  <div id="progress"></div>
+</header>
+<div class="layout">
+  <aside id="library">
+    <h2>Library <small id="count"></small></h2>
+    <input type="search" id="search" placeholder="Search papers, authors…" aria-label="Search index">
+    <div class="filters"><select id="year" aria-label="Year"></select><select id="topic" aria-label="Topic"></select></div>
+    <select id="shelf" aria-label="My reading">
+      <option value="">All reading states</option>
+      <option value="Favorite">★ Favorites</option><option value="ToRead">To read</option>
+      <option value="ToReproduce">To reproduce</option>
+      <option>Unread</option><option>Skimmed</option><option>Read</option><option>Deep Read</option>
+    </select>
+    <details id="advanced"><summary>More filters</summary><div id="facets"></div></details>
+    <button id="clear" hidden>Clear filters</button>
+    <nav id="papers" aria-label="Papers"></nav>
+  </aside>
+  <main>
+    <div id="info"></div>
+    <div id="personal" hidden>
+      <select id="PersonalReadStatus" aria-label="My reading status">
+        <option>Unread</option><option>Skimmed</option><option>Read</option><option>Deep Read</option>
+      </select>
+      <select id="PersonalPriority" aria-label="My priority">
+        <option value="Unset">My priority</option><option value="High">High priority</option>
+        <option value="Medium">Medium priority</option><option value="Low">Low priority</option>
+      </select>
+      <button id="Favorite" aria-pressed="false">☆ Favorite</button>
+      <button id="ToRead" aria-pressed="false">To read</button>
+      <button id="ToReproduce" aria-pressed="false">To reproduce</button>
+    </div>
+    <small role="status" id="saveStatus"></small>
+    <article class="paper">Loading library…</article>
+  </main>
+  <aside id="outline"><h2>On this page</h2><nav id="toc"></nav></aside>
+</div>
+<noscript>Enable JavaScript to open the library.</noscript>
+</body></html>
+

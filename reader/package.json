@@ -1,0 +1,1 @@
+{"name":"surgery-paper-reader","private":true,"scripts":{"start":"node server.mjs"},"dependencies":{"katex":"0.16.47","markdown-it":"14.4.1","mermaid":"11.17.2","papaparse":"5.7.2"},"devDependencies":{"playwright-core":"1.66.1"}}

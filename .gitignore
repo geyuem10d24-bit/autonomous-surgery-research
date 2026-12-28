@@ -1,0 +1,40 @@
+# Local copies and working files
+*.[pP][dD][fF]
+/local-pdfs/*
+!/local-pdfs/.gitkeep
+*.tmp
+*.temp
+*.swp
+*~
+~$*
+.cache/
+__pycache__/
+.pytest_cache/
+tmp/
+*.pyc
+
+# Private settings
+.env
+.env.*
+.envrc
+.secrets/
+credentials.json
+credentials.local.*
+*.pem
+*.key
+*.p12
+
+# Workstation and editor state
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/settings.json
+reader/node_modules/
+/personal-reading.csv
+.vs/
+.venv/
+venv/
+env/
+

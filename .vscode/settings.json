@@ -1,0 +1,4 @@
+{
+  "markdown.styles": ["reader/paper.css"],
+  "markdown.math.enabled": true
+}

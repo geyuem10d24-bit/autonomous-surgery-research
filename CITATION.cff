@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use Surgical Intelligence in your research, please cite this software and the original works you rely on."
+title: "Surgical Intelligence"
+type: software
+authors:
+  - name: "Surgical Intelligence Contributors"
+version: "0.1.0-beta.1"
+license: MIT
+repository-code: "https://github.com/geyuem10d24-bit/autonomous-surgery-research"
+keywords:
+  - surgical robotics
+  - literature review
+  - research intelligence

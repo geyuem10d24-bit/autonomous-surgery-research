@@ -1,0 +1,55 @@
+/* Shared typography for native VS Code Markdown Preview and the local reader. */
+:root {
+  --sans:"Segoe UI",Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  --canvas:#fff; --ink:#172843; --muted:#53667e; --line:#dae3ee;
+  --blue:#205aba; --soft:#edf5ff; --panel:#f6f8fc;
+  --violet:#7446b0; --mint:#107262; --amber:#91551c; --warm:#fff7e9;
+}
+:root[data-theme="dark"],body.vscode-dark {
+  --canvas:#141c29; --ink:#e2eaf6; --muted:#a5b4cc; --line:#334158;
+  --blue:#90baff; --soft:#1b304d; --panel:#1c2636; --violet:#c5a0fa;
+  --mint:#71d7bf; --amber:#ffc487; --warm:#352a21;
+}
+body:is(.vscode-light,.vscode-dark):has(h2[id^="1-summary"]) {
+  margin:auto; max-width:930px; padding:34px clamp(14px,4vw,48px) 100px;
+  background:var(--canvas);
+}
+:is(.paper, body:is(.vscode-light,.vscode-dark):has(h2[id^="1-summary"])) {
+  font:var(--reading-size,17px)/1.65 var(--serif);
+  color:var(--ink); overflow-wrap:anywhere;
+  & h1 {font: bold clamp(1.75em,3vw,2.32em)/1.13 var(--serif); letter-spacing:-.035em; margin:0 0 .8em; border:0; padding:0; text-wrap:balance}
+  & h2 {font:650 1.18em/1.35 var(--sans); letter-spacing:-.024em; margin:1.8em 0 .72em; padding:0 0 .5em; border:0; border-bottom:1px solid var(--line); scroll-margin-top:86px}
+  & h2::first-letter {color:var(--blue)}
+  & h2[id^="2-"] {color:var(--violet)}
+  & h2[id^="7-"] {color:var(--mint)}
+  & h2[id^="8-"] {color:var(--amber)}
+  & h2[id^="1-"] {margin-top:1.25em; border:none; padding:0}
+  & h3, & strong, & summary {font-family:var(--sans); font-weight:650}
+  & p {margin:.8em 0}
+  & p:has(>em:only-child) {font: .82em/1.6 var(--sans);color:var(--muted)}
+  & a {color:var(--blue); text-underline-offset:3px}
+  & h2[id^="1-"] + p:has(strong), & h2[id^="1-"] + p + p:has(strong), & h2[id^="8-"] ~ p:has(strong):not(h2[id^="9-"] ~ p) {
+    padding:.9em 1.25em; background:var(--soft); border-left:3px solid var(--blue);border-radius:0 10px 10px 0;line-height:1.85
+  }
+  & h2[id^="1-"] ~ p:not(h2[id^="2-"] ~ p) strong {color:var(--blue);font-size:.91em}
+  & h2[id^="8-"] ~ p:has(strong):not(h2[id^="9-"] ~ p) {background:var(--warm);border-color:var(--amber)}
+  & table {font:.86em/1.55 var(--sans); width:100%; border:1px solid var(--line); border-radius:9px; border-collapse:separate; border-spacing:0; overflow:hidden; color:inherit; font-variant-numeric:tabular-nums}
+  & table :is(th,td) {border:0; padding:.76em .92em; vertical-align:top; text-align:left; overflow-wrap:normal}
+  & table td {border-top:1px solid var(--line)}
+  & table th {background:var(--panel);color:var(--muted);font-size:.93em;font-weight:650}
+  & table td:first-child {font-weight:600}
+  & h2[id^="2-"] + table td:first-child {color:var(--violet)}
+  & h2[id^="7-"] + p + table td:first-child {color:var(--mint)}
+  & details {margin:28px 0; padding:1em; border:1px solid var(--line);border-radius:10px}
+  & summary {cursor:pointer;color:var(--blue)}
+  & details table {margin-top:1em}
+  & pre {overflow:auto}
+  & .mermaid {overflow:auto; text-align:center; padding:18px 0}
+  & .mermaid svg {height:auto}
+  @media (max-width:700px) {
+    & table {display:block;overflow-x:auto}
+    & table :is(td,th) {min-width:108px;overflow-wrap:break-word}
+  }
+}
+

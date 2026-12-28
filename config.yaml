@@ -1,0 +1,297 @@
+# One-run requests override defaults. No scheduler or credentials are configured.
+research:
+  domain: AI for future healthcare and autonomous robotic surgery
+  stage: broad exploration
+  objectives:
+    - Find newly disclosed methods, capabilities and experimental evidence.
+    - Track research and product changes across labs, startups and established firms.
+    - Assess transfer potential, evidence quality, limitations and reproducibility.
+  # Scope controls selection. Taxonomy below describes each selected item.
+  boundaries:
+    core: Continually monitor surgical AI, autonomous interventions, medical robotics and medical multimodal models.
+    related: Track major advances in perception, language, learning and control with a concrete medical use case.
+    exploratory: Sample emerging techniques selectively and explain the possible transfer and its uncertainty.
+  exclusions:
+    - Pure clinical outcomes without a relevant technology contribution
+    - Generic AI news without a plausible connection to the scope
+    - Marketing repeats, financing or hiring news without a substantive technical change
+  keywords:
+    - autonomous robotic surgery
+    - autonomous tumor resection
+    - autonomous tissue manipulation
+    - surgical task automation
+    - surgical robot learning
+    - surgical vision language action
+    - medical large language model
+    - multimodal medical reasoning
+    - surgical scene understanding
+  # Multi-label vocabulary for note Tags. Extend with specific terms as needed.
+  taxonomy:
+    applications:
+      [
+        Autonomous surgery,
+        Robotic manipulation,
+        Medical robotics,
+        Surgical intelligence,
+        Image-guided intervention,
+        Medical imaging,
+        Intelligent medical devices,
+        Digital healthcare,
+      ]
+    technologies:
+      [
+        LLM,
+        VLM,
+        VLA,
+        Medical foundation models,
+        Computer vision,
+        Embodied AI,
+        Imitation learning,
+        Reinforcement learning,
+        World models,
+        AI agents,
+        Multimodal learning,
+      ]
+    problems:
+      [
+        Scene understanding,
+        Instrument tracking,
+        3D reconstruction,
+        Depth estimation,
+        Tissue tracking,
+        Deformation compensation,
+        Task planning,
+        Trajectory planning,
+        Manipulation,
+        Closed-loop control,
+        Tactile sensing,
+        Human-robot interaction,
+        Safety,
+        Sim-to-real transfer,
+      ]
+    resources:
+      [
+        Datasets,
+        Benchmarks,
+        Simulators,
+        Open-source frameworks,
+        Models,
+        Robot platforms,
+        Evaluation protocols,
+      ]
+  evaluation_dimensions:
+    - Validation stage (simulation, phantom, ex vivo, in vivo, clinical)
+    - Human intervention and autonomy level
+    - Safety constraints and failure cases
+    - Real-time performance
+
+time:
+  # Historical searches only. current resolves through the actual execution date.
+  start_year: 2022
+  end_year: current
+  include_foundational_papers: true
+  # Prioritize recent context within the requested period. These are not cutoffs.
+  context_years: { fast_moving_ai: 2, surgery: 5, surveys: 3, industry: 1 }
+
+# On-demand briefs use rolling local calendar days including today.
+digest:
+  default_frequency: weekly
+  daily: { days: 1, max_highlights: 5, max_papers_to_read: 0 }
+  weekly: { days: 7, max_highlights: 10, max_papers_to_read: 3 }
+  # A ceiling, never a quota. A quiet period is a valid result.
+  innovation_signals:
+    - New method or capability with an identifiable difference from prior work
+    - Credible improvement under comparable evaluation conditions
+    - New dataset, benchmark, open implementation or independent validation
+    - Material product change or evidence of deployment
+  sections:
+    [
+      Research papers,
+      Industry developments,
+      Revisions and late discoveries,
+      Reading priorities,
+      Coverage and limitations,
+    ]
+  item_fields:
+    [
+      Event date,
+      Original title,
+      Organizations,
+      What changed,
+      Why it matters,
+      Evidence and uncertainty,
+      Primary source,
+    ]
+
+search:
+  # Starting shares for broad weekly discovery. Scale to the paper cap.
+  # Treat overlapping topics as a single primary bucket for budgeting only.
+  weekly_topic_weights:
+    Autonomous surgery: 15
+    Medical robotics: 10
+    Medical AI and foundation models: 8
+    VLA and embodied AI: 8
+    Computer vision: 5
+    Exploratory: 4
+  max_candidates_per_run: 50
+  max_selected_papers_per_run: 10
+  max_deep_reading_per_run: 5
+  include_preprints: true
+  include_surveys: true
+  include_dataset_papers: true
+  include_benchmark_papers: true
+  remove_duplicates: true
+  update_overlap_days: 14
+  # Preferred targets, not guaranteed integrations or an exhaustive ranking.
+  sources:
+    [
+      Google Scholar,
+      Semantic Scholar,
+      OpenAlex,
+      arXiv,
+      PubMed,
+      IEEE Xplore,
+      Crossref,
+      OpenReview,
+      Official proceedings,
+      Publisher sites,
+    ]
+  preferred_venues:
+    conferences:
+      ai_and_language: [NeurIPS, ICML, ICLR, AAAI, IJCAI, ACL, EMNLP, NAACL]
+      vision: [CVPR, ICCV, ECCV]
+      robotics: [ICRA, IROS, RSS, CoRL, ISMR]
+      medical_imaging: [MICCAI, IPMI, MIDL]
+    journals:
+      ai_and_vision: [TPAMI, IJCV, TACL]
+      robotics: [IEEE T-RO, IJRR, IEEE RA-L, IEEE T-MRB, Science Robotics]
+      medical:
+        [
+          Medical Image Analysis,
+          IEEE TMI,
+          IJCARS,
+          Nature Medicine,
+          Nature Biomedical Engineering,
+          npj Digital Medicine,
+          The Lancet Digital Health,
+          NEJM AI,
+        ]
+      general: [Nature, Science, Nature Communications, Science Advances]
+
+industry:
+  enabled: true
+  max_events_per_run: 20
+  # Search seeds only. Verify names, relationships and claims at run time.
+  watchlist:
+    surgery:
+      [
+        Intuitive Surgical,
+        Medtronic,
+        CMR Surgical,
+        Johnson & Johnson MedTech,
+        Moon Surgical,
+        Activ Surgical,
+        Proprio,
+        微创机器人,
+        精锋医疗,
+        天智航,
+        术锐,
+      ]
+    imaging: [Siemens Healthineers, GE HealthCare, Philips]
+    ai_and_robotics:
+      [
+        OpenAI,
+        Google DeepMind,
+        Anthropic,
+        Meta,
+        NVIDIA,
+        Physical Intelligence,
+        Figure AI,
+        Skild AI,
+      ]
+  discovery:
+    enabled: true
+    targets:
+      [
+        Startups,
+        University spin-offs,
+        Small companies,
+        New entrants,
+        Research partnerships,
+      ]
+    channels:
+      [
+        Paper affiliations,
+        Conference programs,
+        Lab announcements,
+        Product releases,
+        Public regulatory records,
+      ]
+  sources:
+    [
+      Official technical reports,
+      Product release notes,
+      Official repositories,
+      Study registries,
+      Regulatory records,
+      Independent evaluations,
+    ]
+  # Evidence categories may coexist. Assess each claim separately.
+  evidence_types:
+    [
+      Concept,
+      Demo,
+      Prototype,
+      Experimental validation,
+      Clinical study,
+      Regulatory authorization,
+      Commercial deployment,
+    ]
+  corroboration:
+    [Company claim only, Independently corroborated, Conflicting, Unavailable]
+
+reading:
+  # Formal notes. A discovery scan never counts as a completed deep read.
+  reading_depth: deep     # scan | standard | deep | reproduction
+  output_detail: concise  # brief | concise | detailed | comprehensive
+  local_pdf_dir: local-pdfs
+  check_official_resources: [S, A] # Also check for explicit reproduction requests.
+  default_summary_length: 300
+  length_unit: English words
+  extract_equations: when_necessary
+  extract_dataset_details: true
+  extract_experimental_results: true
+  extract_implementation_details: true
+
+review:
+  verify_metadata: true
+  verify_numerical_results: true
+  verify_citations: true
+  evaluate_novelty: true
+  evaluate_limitations: true
+  evaluate_reproducibility: true
+
+analysis:
+  identify_research_trends: true
+  identify_research_gaps: true
+  compare_methods: true
+  compare_datasets: true
+  compare_evaluation_settings: true
+
+output:
+  language: en
+  technical_terms: English
+  format: Markdown
+  preserve_personal_notes: true
+# Agent-managed records. Paths are relative to the project root.
+tracking:
+  candidates: logs/candidates.csv
+  watchlist: logs/watchlist.csv
+  companies: industry/companies.csv
+  products: industry/products.csv
+  events: industry/events.csv
+  report_changes: logs/report-changes.csv
+  archive: digests
+  watch_intervals_days: { active: 7, deferred: 30 }
+  monthly: on_request
+  innovation_labels: [Breakthrough Candidate, Major Advance, Meaningful Improvement, Emerging Signal, Routine Update]
