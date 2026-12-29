@@ -4,7 +4,7 @@ A research agent and local reading portal for autonomous surgery, medical roboti
 
 **Give tasks to Claude Code, Codex or another coding agent. Read the results in the portal.** The repository stores instructions and research records. Searches and updates run on request. There is no background scheduler.
 
-[Daily use and prompts](#1-daily-use-and-prompts) · [Open results](#open-and-use-the-results) · [Prompt catalog](#prompt-catalog) · [Workflow](#2-how-the-agent-works) · [File reference](#3-file-reference-and-customization) · [Maintenance](#4-maintenance-and-troubleshooting)
+[Daily use and prompts](#1-daily-use-and-prompts) · [Open results](#open-and-use-the-results) · [Run on a Mac](#run-on-a-mac) · [Prompt catalog](#prompt-catalog) · [Workflow](#2-how-the-agent-works) · [File reference](#3-file-reference-and-customization) · [Maintenance](#4-maintenance-and-troubleshooting)
 
 **Project status** · Public beta candidate · 0.1.0-beta.1 · Local-first · [MIT](LICENSE) · [Changelog](CHANGELOG.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff)
 
@@ -27,7 +27,7 @@ No papers, briefs, past sessions or user annotations are bundled. Screenshots of
 
 ### Start here
 
-Download and extract the repository or clone it with Git. The portal runs on your machine. Research tasks require an agent with access to this folder.
+Download and extract the repository or clone it with Git. The portal runs on your machine. Research tasks require an agent with access to this folder. Mac users can follow [Run on a Mac](#run-on-a-mac) from download to first launch.
 
 ```sh
 git clone https://github.com/geyuem10d24-bit/autonomous-surgery-research.git
@@ -81,14 +81,54 @@ These checks cover structure, identity and record keeping. They cannot prove tha
 
 > Read AGENTS.md and the matching workflows in full, compare your last run with them and correct every step you skipped.
 
+### Run on a Mac
+
+The project has two launchers that open the same portal. On a Mac use **Open Reader.command**. `Open Reader.cmd` is for Windows only. Steps 1 to 4 are needed once.
+
+**1. Download the library.** On the GitHub page of this repository choose **Code → Download ZIP** and double-click the ZIP to extract it. The folder name ends in `-main`. Move it where you want to keep it. If you use Git, you can clone the repository instead.
+
+**2. Install Node.js.** The portal needs it to run on your Mac.
+
+1. Open the [Node.js download page](https://nodejs.org/en/download) and keep the version marked **LTS**.
+2. Go to **Or get a prebuilt Node.js for macOS**. Select **ARM64** for an Apple M-series chip or **x64** for an Intel processor. **Apple menu → About This Mac** shows which one you have.
+3. Click **macOS Installer (.pkg)**. You can ignore the `nvm` commands and the Standalone Binary on that page.
+4. Open the downloaded file, follow the installer and enter your Mac password when asked.
+
+**3. Allow the launcher.** Double-click **Open Reader.command**. After a ZIP download macOS shows **"Open Reader.command" Not Opened** and says that Apple could not verify it. The launcher is a plain text script without a paid Apple developer signature, so this message is expected. Allow it only if you downloaded it from this repository. You can read it in a text editor first.
+
+1. Click **Done**. Do not click **Move to Trash**.
+2. Open **System Settings → Privacy & Security** and scroll down to **Security**.
+3. Next to the message about Open Reader.command click **Open Anyway**. If the button is missing, double-click the launcher again and return to this page.
+4. Confirm with **Open Anyway** and your Mac password or Touch ID.
+
+A copy obtained with `git clone` normally opens without this message. You do not need to turn off any macOS security setting.
+
+**4. Wait for the first launch.** A Terminal window opens. If macOS asks whether Terminal may access the folder, allow it. The launcher downloads the portal dependencies, which needs a network connection, and then prints an address such as:
+
+```text
+Paper reader: http://127.0.0.1:4173
+```
+
+The browser opens this page. If it does not, copy the address from Terminal into the browser. An empty library is normal until papers have been added.
+
+**5. Use it every day.** Double-click **Open Reader.command**. Keep the Terminal window open while you read. To stop, press Control+C in that window and close it.
+
+| What you see on the Mac | What to do |
+|---|---|
+| "Open Reader.command" Not Opened | Follow step 3. A newly downloaded ZIP may need it again. |
+| Node.js was not found | Complete step 2, close the Terminal window and double-click the launcher again. |
+| The reader dependencies could not be installed | Check the network connection and double-click the launcher again. |
+| The file could not be executed because of access privileges | Open Terminal, type `cd` and a space, drag the project folder into the window and press Return. Run `chmod +x "Open Reader.command"` and double-click the launcher again. |
+| Open Reader.cmd opens as text or does nothing | It is the Windows launcher. Use Open Reader.command. |
+| `reader/index.html` shows no papers | Do not open it directly. The portal must be started with the launcher. |
+
+If the launcher still does not work, open Terminal in the project folder as described above and use the [terminal commands](#open-and-use-the-results).
+
 ### Open and use the results
 
 **Windows.** Install Node.js with npm for the portal. Double-click [Open Reader.cmd](Open%20Reader.cmd) in the project root. The first launch needs network access to install missing runtime dependencies. Keep the terminal open. If the browser does not open, visit the address printed there. Stop the service with Ctrl+C in its terminal.
 
-**macOS.** Install Node.js with npm, then double-click [Open Reader.command](Open%20Reader.command) in the project root. It installs missing dependencies on the first launch, starts the portal in Terminal and opens the browser. Keep the Terminal window open and press Control+C to stop.
-
-- If macOS blocks the file because it was downloaded, open **System Settings → Privacy & Security**, choose **Open Anyway** and double-click it again.
-- If macOS reports missing access privileges, open Terminal in the project root, run `chmod +x "Open Reader.command"` once and double-click it again.
+**macOS.** Double-click [Open Reader.command](Open%20Reader.command) in the project root. The first launch needs the one-time steps in [Run on a Mac](#run-on-a-mac).
 
 **Any system, from a terminal.** Run these commands from the repository root. After installation, only the second command is needed to start the server.
 
@@ -344,6 +384,7 @@ The tests use port 4173. If the portal chose another port, set `READER_PORT` to 
 | Symptom | What to check |
 |---|---|
 | The portal will not open | Start the server from the project root and check the terminal for errors. Opening `reader/index.html` directly bypasses the server. |
+| macOS says "Open Reader.command" Not Opened | Click **Done**, then follow step 3 of [Run on a Mac](#run-on-a-mac). |
 | The portal is empty or shows another library | Another copy may be open at that address. Use the address printed in the terminal of the library you want. |
 | The agent skipped steps | Check that you opened the repository folder itself, trusted it and, in Codex, trusted the hooks. Then use the request in [Agent setup](#agent-setup). |
 | The library check fails | Run `node reader/validate.mjs`, give the output to the agent and ask it to correct the cause against the original source. |

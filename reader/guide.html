@@ -73,7 +73,7 @@
 <h3>查产业进展 → Industry intelligence</h3><blockquote>只追踪最近 7 天手术机器人公司发布的产品与技术进展，核对原始来源，区分演示、验证和实际部署，更新公司、产品、事件和追踪清单。</blockquote></section>
 <section id="fix"><small>09　常见问题</small><h2>遇到这些情况怎么办？</h2>
 <details open><summary>打不开页面或提示拒绝连接</summary><p>在本机打开项目根目录，Windows 双击 Open Reader.cmd，Mac 双击 Open Reader.command。不要直接打开 reader/index.html。若仍有报错，把启动窗口中的错误信息发给 AI。网页地址以启动窗口显示的为准，通常是 <code>http://127.0.0.1:4173/</code>，在另一台设备上输入它会指向那台设备自身。</p></details>
-<details open><summary>Mac 不让我打开启动文件</summary><p>提示文件来自网络或无法验证时，打开「系统设置 → 隐私与安全性」，点「仍要打开」，再双击一次。提示没有访问权限时，在项目根目录打开「终端」，运行一次 <code>chmod +x "Open Reader.command"</code>，再双击。</p></details>
+<details open><summary>Mac 提示「Open Reader.command」未打开（Not Opened）</summary><p>下载 ZIP 后第一次打开会出现这个提示，因为启动文件没有 Apple 的付费开发者签名。确认文件是从本项目的 GitHub 仓库下载的，再按下面做，只需一次。</p><ol><li>点「完成」（Done），不要点「移到废纸篓」（Move to Trash）。</li><li>打开「系统设置 → 隐私与安全性」（Privacy &amp; Security），向下滚动到「安全性」。</li><li>在 Open Reader.command 的提示旁点「仍要打开」（Open Anyway）。没有这个按钮时，先再双击一次启动文件。</li><li>再次确认，输入 Mac 密码或使用触控 ID。以后直接双击即可。</li></ol><p>用 <code>git clone</code> 获取项目通常不会出现这个提示。不需要关闭 Mac 的任何安全设置。</p><p>如果提示的是没有访问权限，在项目根目录打开「终端」，运行一次 <code>chmod +x "Open Reader.command"</code>，再双击。</p></details>
 <details open><summary>网页打开了，但里面是空的，或者是另一个库</summary><p>电脑上可能同时开着两个库。端口被占用时，门户会自动换到下一个端口，每个库的地址不同。请使用这个库自己的启动窗口里显示的地址。</p></details>
 <details open><summary>AI 没有按流程做</summary><p>先确认打开的是项目根目录并已信任，Codex 还要在 /hooks 里信任检查。然后发送「请完整阅读 AGENTS.md 和对应的 workflow，对照检查你刚才的工作，补上所有跳过的步骤」。</p></details>
 <details open><summary>打不开刚刚生成的报告，或看不到新数据</summary><p>先确认 AI 已完成写入。点右上角 ↻，再从顶部菜单重新进入栏目。若网页仍是旧布局，Windows 按 Ctrl+F5，Mac 按 Command+Shift+R。若旧服务尚在运行，在原启动窗口按 Ctrl+C 后重新双击启动脚本。</p></details>
