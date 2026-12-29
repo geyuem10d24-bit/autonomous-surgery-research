@@ -67,7 +67,9 @@ const server = http.createServer(async (req,res) => {
 })
 function show() {
   console.log('Paper reader: '+home)
-  if(process.argv.includes('--open')) spawn('explorer.exe',[home],{windowsHide:true,stdio:'ignore'}).unref()
+  if(!process.argv.includes('--open')) return
+  const opener = {win32:'explorer.exe',darwin:'open'}[process.platform] || 'xdg-open'
+  spawn(opener,[home],{windowsHide:true,stdio:'ignore'}).on('error',()=>console.log('Open this address in your browser: '+home)).unref()
 }
 server.on('listening',show)
 server.on('error',async err=>{

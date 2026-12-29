@@ -85,7 +85,12 @@ These checks cover structure, identity and record keeping. They cannot prove tha
 
 **Windows.** Install Node.js with npm for the portal. Double-click [Open Reader.cmd](Open%20Reader.cmd) in the project root. The first launch needs network access to install missing runtime dependencies. Keep the terminal open. If the browser does not open, visit the address printed there. Stop the service with Ctrl+C in its terminal.
 
-**Terminal.** Run these commands from the repository root. After installation, only the second command is needed to start the server.
+**macOS.** Install Node.js with npm, then double-click [Open Reader.command](Open%20Reader.command) in the project root. It installs missing dependencies on the first launch, starts the portal in Terminal and opens the browser. Keep the Terminal window open and press Control+C to stop.
+
+- If macOS blocks the file because it was downloaded, open **System Settings → Privacy & Security**, choose **Open Anyway** and double-click it again.
+- If macOS reports missing access privileges, open Terminal in the project root, run `chmod +x "Open Reader.command"` once and double-click it again.
+
+**Any system, from a terminal.** Run these commands from the repository root. After installation, only the second command is needed to start the server.
 
 ```sh
 npm --prefix reader ci --omit=dev --ignore-scripts
@@ -284,6 +289,7 @@ The agent normally maintains these files. Ask for corrections by ID so the note,
 | File | Purpose and safe changes |
 |---|---|
 | [Open Reader.cmd](Open%20Reader.cmd) | Windows dependency check and startup. Keep the working directory aligned with the reader. |
+| [Open Reader.command](Open%20Reader.command) | The same for macOS. Keep its LF line endings and executable permission. |
 | [reader/server.mjs](reader/server.mjs) | Local HTTP server, allowed resources and automatic port choice. Preserve loopback binding. Coordinate URL changes with tests, documentation and guide links. |
 | [reader/catalog.mjs](reader/catalog.mjs) | Lists allowed report, digest, profile and register paths. Add new collections here before exposing them in the portal. |
 | [reader/index.html](reader/index.html) | Page structure, controls and script loading. Preserve IDs used by the scripts. |

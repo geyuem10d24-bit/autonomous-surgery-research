@@ -5,7 +5,7 @@
 <main><nav><b>SURGICAL INTELLIGENCE</b><a href="#start">01　第一次使用</a><a href="#try">02　跟着做一遍</a><a href="#map">03　菜单与按钮</a><a href="#find">04　找论文与筛选</a><a href="#read">05　阅读与收藏</a><a href="#report">06　读报告与查证据</a><a href="#track">07　简报与产业追踪</a><a href="#ask">08　给 Codex 的指令</a><a href="#fix">09　排错与备份</a></nav><div>
 <section id="start"><small>01　中文使用指南　/　从这里开始</small><h1>我的科研门户怎么用？</h1>
 <p><b>在网站看资料、做标记。在 Claude Code 或 Codex 发任务、更新资料。</b>你可以用中文下指令，生成的研究笔记和简报默认用英文。</p>
-<p>网站已经打开就直接看下一节。以后重启电脑，打开 包含 AGENTS.md 的项目根目录，双击 <b>Open Reader.cmd</b>。等浏览器打开，启动窗口可以最小化。首次启动需 Node.js、npm 和网络安装依赖。</p>
+<p>网站已经打开就直接看下一节。以后重启电脑，打开 包含 AGENTS.md 的项目根目录，Windows 双击 <b>Open Reader.cmd</b>，Mac 双击 <b>Open Reader.command</b>。等浏览器打开，启动窗口可以最小化。首次启动需 Node.js、npm 和网络安装依赖。</p>
 <a class="go" target="_blank" rel="noopener" href="http://127.0.0.1:4173/#home">打开门户首页</a> <a class="go" target="_blank" rel="noopener" href="http://127.0.0.1:4173/#reports/research-gaps.md">从科研问题开始</a>
 <aside>这份指南可以单独打开。蓝色网站按钮指向本机服务，需在运行门户的电脑上使用。示例截图来自空库与虚构的临时测试数据，记录数量会随你的更新变化。</aside>
 </section>
@@ -72,10 +72,11 @@
 <h3>验证创新性 → Research gaps</h3><blockquote>针对 【替换成科研问题编号】 做前人工作检索，找最接近的论文和相反证据，更新该问题的查新状态与剩余差异。无需运行实验。</blockquote>
 <h3>查产业进展 → Industry intelligence</h3><blockquote>只追踪最近 7 天手术机器人公司发布的产品与技术进展，核对原始来源，区分演示、验证和实际部署，更新公司、产品、事件和追踪清单。</blockquote></section>
 <section id="fix"><small>09　常见问题</small><h2>遇到这些情况怎么办？</h2>
-<details open><summary>打不开页面或提示拒绝连接</summary><p>在本机双击项目根目录的 Open Reader.cmd。不要直接打开 reader/index.html。若仍有报错，把启动窗口中的错误信息发给 AI。网页地址以启动窗口显示的为准，通常是 <code>http://127.0.0.1:4173/</code>，在另一台设备上输入它会指向那台设备自身。</p></details>
+<details open><summary>打不开页面或提示拒绝连接</summary><p>在本机打开项目根目录，Windows 双击 Open Reader.cmd，Mac 双击 Open Reader.command。不要直接打开 reader/index.html。若仍有报错，把启动窗口中的错误信息发给 AI。网页地址以启动窗口显示的为准，通常是 <code>http://127.0.0.1:4173/</code>，在另一台设备上输入它会指向那台设备自身。</p></details>
+<details open><summary>Mac 不让我打开启动文件</summary><p>提示文件来自网络或无法验证时，打开「系统设置 → 隐私与安全性」，点「仍要打开」，再双击一次。提示没有访问权限时，在项目根目录打开「终端」，运行一次 <code>chmod +x "Open Reader.command"</code>，再双击。</p></details>
 <details open><summary>网页打开了，但里面是空的，或者是另一个库</summary><p>电脑上可能同时开着两个库。端口被占用时，门户会自动换到下一个端口，每个库的地址不同。请使用这个库自己的启动窗口里显示的地址。</p></details>
 <details open><summary>AI 没有按流程做</summary><p>先确认打开的是项目根目录并已信任，Codex 还要在 /hooks 里信任检查。然后发送「请完整阅读 AGENTS.md 和对应的 workflow，对照检查你刚才的工作，补上所有跳过的步骤」。</p></details>
-<details open><summary>打不开刚刚生成的报告，或看不到新数据</summary><p>先确认 AI 已完成写入。点右上角 ↻，再从顶部菜单重新进入栏目。若网页仍是旧布局，按 Ctrl+F5。若旧服务尚在运行，在原启动窗口按 Ctrl+C 后重新双击启动脚本。</p></details>
+<details open><summary>打不开刚刚生成的报告，或看不到新数据</summary><p>先确认 AI 已完成写入。点右上角 ↻，再从顶部菜单重新进入栏目。若网页仍是旧布局，Windows 按 Ctrl+F5，Mac 按 Command+Shift+R。若旧服务尚在运行，在原启动窗口按 Ctrl+C 后重新双击启动脚本。</p></details>
 <details open><summary>结果为零，或者搜索后中间没变化</summary><p>清除左栏筛选，试用 P 编号；若只有 K 编号，去 Candidates。搜索后点左侧结果打开笔记。检索整篇已打开的文章，用 Ctrl+F。</p></details>
 <details open><summary>收藏失败或看不到个人按钮</summary><p>先确认正在打开具体论文，而非报告。在 Excel 等软件中关闭 personal-reading.csv，检查目录可写，刷新后重试。出现 Could not save 时不要假定修改已保存。保留原文件以便排查。</p></details>
 <details open><summary>如何关闭和备份？</summary><p>关闭浏览器标签页不会停止服务。需要停止时，在启动窗口按 Ctrl+C。迁移电脑时备份项目目录，特别是 personal-reading.csv、papers、index.csv、reports、logs、industry、digests 和需要的 local-pdfs。个人记录与本地 PDF 默认不随 Git 同步。</p></details>
